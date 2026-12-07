@@ -268,21 +268,25 @@ function Body() {
   return (
     <div>
       <Header />
-      <div className=" text-xl text-slate-400 font-semibold">
+      <main className="home-campaigns">
+        <section className="home-intro">
+          <h1>Find your next look</h1>
+          <Link className="store-button" to="/product-list">Shop all products</Link>
+        </section>
         <div className="flex justify-center pt-4 ">
-          <img src={asset3} className="w-[320px] h-fit object-cover" alt="" />
-          <img src={asset4} className="w-[320px] h-fit object-cover" alt="" />
-          <img src={asset5} className="w-[320px] h-fit object-cover" alt="" />
-          <img src={asset6} className="w-[320px] h-fit object-cover" alt="" />
+          <img src={asset3} className="w-1/4" alt="" />
+          <img src={asset4} className="w-1/4" alt="" />
+          <img src={asset5} className="w-1/4" alt="" />
+          <img src={asset6} className="w-1/4" alt="" />
         </div>
 
         <div className="flex justify-center pt-6">
-          <img src={asset7} alt="Asset 7" className="w-[650px] h-fit object-cover" />
-          <img src={asset8} alt="Asset 8" className="w-[650px] h-fit object-cover" />
+          <img src={asset7} alt="Asset 7" className="w-1/2" />
+          <img src={asset8} alt="Asset 8" className="w-1/2" />
         </div>
         <div className="flex justify-center pt-6">
-          <img src={asset9} alt="Asset 7" className="w-[650px] h-fit object-cover" />
-          <img src={asset10} alt="Asset 8" className="w-[650px] h-fit object-cover" />
+          <img src={asset9} alt="Asset 7" className="w-1/2" />
+          <img src={asset10} alt="Asset 8" className="w-1/2" />
         </div>
         <div className="flex justify-center pt-6">
           <img src={asset11} alt="Asset 11" className="w-1/6 h-full object-cover" />
@@ -297,8 +301,8 @@ function Body() {
 
         </div>
         <div className="flex justify-center">
-          <img src={asset18} alt="Asset 11" className=" h-full w-[650px]  object-cover" />
-          <img src={asset19} alt="Asset 11" className=" h-full w-[650px]  object-cover" />
+          <img src={asset18} alt="Asset 11" className="w-1/2" />
+          <img src={asset19} alt="Asset 11" className="w-1/2" />
 
         </div>
         <div className="flex justify-center">
@@ -311,7 +315,7 @@ function Body() {
           <Slider {...sliderSettings}>
             {imageArray.map((image, index) => (
               <div key={index} className="flex justify-center">
-                <img src={image.src} alt={image.alt} className="object-cover h-60 w-full" />
+                <img src={image.src} alt={image.alt} loading="lazy" className="w-full h-auto" />
               </div>
             ))}
           </Slider>
@@ -325,7 +329,7 @@ function Body() {
           <Slider {...sliderSettings2}>
             {imageArray2.map((image, index) => (
               <div key={index} className="flex justify-center">
-                <img src={image.src} alt={image.alt} className="object-cover w-full" />
+                <img src={image.src} alt={image.alt} loading="lazy" className="object-cover w-full" />
               </div>
             ))}
           </Slider>
@@ -339,16 +343,14 @@ function Body() {
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 place-items-center">
           {newImageArray.map((image, index) => (
             <div key={index} className="overflow-hidden ">
-              <Link to="/product-list">
-                <img src={image.src} alt={image.alt} className="w-full border-3 border-red-600 h-auto object-cover" />
-              </Link>
+              <img src={image.src} alt="" loading="lazy" className="w-full h-auto" />
             </div>
           ))}
         </div>
         <div>
           <img src={downloadApp} alt="downloadApp" />
         </div>
-      </div>
+      </main>
       <Footer />
     </div>
   );

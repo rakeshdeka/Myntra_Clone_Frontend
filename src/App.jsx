@@ -1,9 +1,10 @@
+import { ShoppingProvider } from "./shopping"
 import Body from './pages/Body/Body'
 import AboutUs from './pages/AboutUs/AboutUs'
 import Cart from './pages/CheckOut/Cart'
 import { Error } from './pages/Error/Error'
 import ProductList from './components/ProductList/ProductList'
-import { createHashRouter, Outlet } from 'react-router-dom'
+import { createHashRouter, Outlet, ScrollRestoration } from 'react-router-dom'
 import AdminDashboard from './components/DashBoard/AdminDashboard/AdminDashboard';
 import CheckOut from './pages/CheckOut/CheckOut';
 import WishList from './pages/WishList/WishList';
@@ -23,20 +24,9 @@ import CheckOutAddress from "./pages/CheckOut/Address"
 import ProductDetail from "./components/detail/index"
 import { Navigate } from 'react-router-dom'
 import Login from './components/Authentication/Login/Login'
-import WomanPage from './pages/Body/WomanPage'
-import KidsPage from './pages/Body/KidsPage'
-import HomeLivingPage from './pages/Body/HomeLivingPage'
-import PersonalCarePage from './pages/Body/PersonalCarePage'
-import MenPage from './pages/Body/MenPage'
 
 function App() {
-  return (
-    <div className=''>
-
-      <Outlet />
-
-    </div>
-  )
+  return <ShoppingProvider><Outlet /><ScrollRestoration /></ShoppingProvider>
 }
 export const appRouter = createHashRouter([
   {
@@ -75,6 +65,7 @@ export const appRouter = createHashRouter([
         element: <CheckOut />,
         children: [
 
+          { index: true, element: <Navigate to="bag" replace /> },
           { path: "bag", element: <Cart /> },
           { path: "address", element: < CheckOutAddress /> },
         ]
@@ -89,7 +80,7 @@ export const appRouter = createHashRouter([
         path: "/my/dashboard/",
         element: <MyDash />,
         children: [
-          { path: "", element: <Navigate to="overview" replace /> },
+          { index: true, element: <Navigate to="overview" replace /> },
           { path: "overview", element: <Overview /> },
           { path: "orders", element: <OrdersReturns /> },
           { path: "coupons", element: <Coupon /> },
@@ -102,20 +93,8 @@ export const appRouter = createHashRouter([
           { path: "addresses", element: <Address /> },
         ],
       },
-      {
-        path: "/shop",
-        element: <MenPage />,
-        children: [
-          {
-            path: "", element: <Navigate to="men" replace />
-          },
-          { path: "men", element: <MenPage /> },
-          { path: "women", element: <WomanPage /> },
-          { path: "kids", element: <KidsPage /> },
-          { path: "home-living", element: <HomeLivingPage /> },
-          { path: "personal-care", element: <PersonalCarePage /> }
-        ]
-      },
+      { path: "/shop", element: <Navigate to="/shop/men" replace /> },
+      { path: "/shop/:department", element: <ProductList /> },
 
     ],
   },

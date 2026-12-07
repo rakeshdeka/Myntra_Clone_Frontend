@@ -1,3 +1,4 @@
+import { demoContact } from "../../demoContact";
 // import React from 'react'
 import { Link } from "react-router-dom"
 const ProfileMenu = () => {
@@ -10,8 +11,8 @@ const ProfileMenu = () => {
           <div className=" w-56 p-2 border-gray-200">
             {isLogin ? (
               <div className="mb-6">
-                <h2 className="font-bold text-xs">Hello Rakesh</h2>
-                <p className="text-gray-600 text-xs">7002436065</p>
+                <h2 className="font-bold text-xs">Hello {demoContact.name}</h2>
+                <p className="text-gray-600 text-xs">{demoContact.phone}</p>
               </div>
             ) : (
               <div className=" text-xs space-y-2 mb-6 border- pb-3 border-slate-100">

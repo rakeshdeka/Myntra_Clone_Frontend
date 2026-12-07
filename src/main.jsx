@@ -1,19 +1,9 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { RouterProvider } from 'react-router-dom'
-import { appRouter } from "./App.jsx"
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { RouterProvider } from "react-router-dom";
+import { appRouter } from "./App";
+import "./index.css";
 
-
-ReactDOM.createRoot(document.getElementById('root')).render(
-
-  <RouterProvider router={appRouter}>
-    <React.StrictMode>
-
-      <App />
-
-
-    </React.StrictMode>
-  </RouterProvider>,
-)
+createRoot(document.getElementById("root")).render(
+  <StrictMode><RouterProvider router={appRouter} /></StrictMode>
+);
